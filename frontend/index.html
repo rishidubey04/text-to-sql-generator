@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Text-to-SQL Generator</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>Text-to-SQL Generator</h1>
+
+        <p>
+            Ask questions about your database
+            using natural language.
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <section class="query-section">
+
+            <label for="question">
+                Ask your database
+            </label>
+
+            <textarea
+                id="question"
+                placeholder="Example: Show all employees earning more than 70000"
+            ></textarea>
+
+            <div class="button-row">
+
+                <button id="generateButton">
+                    Generate SQL
+                </button>
+
+                <button
+                    id="clearButton"
+                    class="secondary-button"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <div
+            id="loading"
+            class="loading hidden"
+        >
+            Generating SQL and querying database...
+        </div>
+
+
+        <div
+            id="error"
+            class="error hidden"
+        ></div>
+
+
+        <section
+            id="sqlSection"
+            class="result-section hidden"
+        >
+
+            <div class="section-header">
+
+                <h2>Generated SQL</h2>
+
+                <button
+                    id="copyButton"
+                    class="copy-button"
+                >
+                    Copy SQL
+                </button>
+
+            </div>
+
+            <pre id="sql"></pre>
+
+        </section>
+
+
+        <section
+            id="resultsSection"
+            class="result-section hidden"
+        >
+
+            <h2>Results</h2>
+
+            <div class="table-container">
+
+                <table id="resultsTable">
+
+                    <thead id="resultsHead"></thead>
+
+                    <tbody id="resultsBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
